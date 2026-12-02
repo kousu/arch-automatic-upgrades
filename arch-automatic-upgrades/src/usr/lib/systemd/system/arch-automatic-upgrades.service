@@ -3,10 +3,16 @@ Description=Upgrade the system, including AUR packages, then reboot
 Documentation=file:///usr/share/doc/arch-automatic-upgrades/README.md
 Wants=network-online.target
 After=network-online.target
+# allow only 5 tries (per *timer* launch)
+StartLimitBurst=5
+StartLimitIntervalSec=2h
 
 [Service]
 Type=oneshot
 ExecStart=/usr/bin/arch-automatic-upgrades -q
+# retry if failed, but slowly
+Restart=on-failure
+RestartSec=15min
 
 # warn about config files that need merging (.pacnew, .pacsave)
 ExecStartPost=-/bin/sh -c '\
