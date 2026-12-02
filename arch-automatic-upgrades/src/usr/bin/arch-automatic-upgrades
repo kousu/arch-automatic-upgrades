@@ -39,7 +39,7 @@ fi
 if [ -z "$aur" ]; then
 	pacman -Syu --noconfirm || exit 1
 else
-	sudo -u automatic-upgrades pikaur -Syu --noconfirm || exit 1
+	sudo -u automatic-upgrades pikaur -Syu --noconfirm --hide-build-log || exit 1
 fi
 
 # Find AUR packages that broke due to dependencies shifting under them.
@@ -63,7 +63,7 @@ fi
 		fi
 	else
 	  # pipe the packages to rebuild into pikaur
-		xargs -r sudo -u automatic-upgrades pikaur -S --noconfirm --rebuild
+		xargs -r sudo -u automatic-upgrades pikaur -S --noconfirm --hide-build-log --rebuild
 	fi
 ) || exit 1
 
