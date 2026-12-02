@@ -37,6 +37,16 @@ RandomizedDelaySec=0
 
 Keep `RandomizedDelaySec=0`, or the default's up-to-a-week delay still applies.
 
+This is designed for running on always-on, unattended servers, but if you want
+it to apply it to workstations that might be off during their upgrade window,
+you can add:
+
+```ini
+[Timer]
+# causes an upgrade+reboot at next boot if we missed our upgrade window
+Persistent=true
+```
+
 See systemd.timer(5), systemd.time(7), and use e.g. `systemd-analyze calendar --iterations=3 '*-*-1/2 07:00'` to check what an expression will do.
 
 ### Disabling
